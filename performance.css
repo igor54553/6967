@@ -1,0 +1,86 @@
+/* ===== PERFORMANCE OPTIMIZATIONS — 60 FPS, SMOOTH ===== */
+
+/* 1. Content-visibility ВИМКНЕНО — викликав стрибки скролу біля фото */
+section[id] {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+}
+
+/* 2. Апаратне прискорення для важких контейнерів */
+.hero,
+.hero__background,
+.hero__content-wrapper,
+.animated-bg,
+.sidebar,
+.mobile-menu,
+.mobile-header,
+.gallery__grid--premium,
+.testimonials__carousel,
+.course-description__bento {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* 3. will-change — економно, тільки для інтенсивної анімації */
+.hero__glow-orb,
+.hero__decor,
+.hero__leaf,
+.particle {
+    will-change: transform;
+}
+
+/* Mobile menu — transform для slide-in */
+.mobile-menu {
+    will-change: transform;
+}
+
+/* Hero scroll indicator — bounce анімація */
+.hero__scroll-indicator {
+    will-change: transform;
+}
+
+/* 4. Оптимізація анімацій — transform/opacity замість layout */
+/* (particle, orb, decor вже використовують transform в keyframes) */
+
+/* 5. Contain — тільки paint (layout викликав лаги скролу) */
+.gallery__card,
+.gallery__card-frame,
+.course__card,
+.testimonial__card,
+.program__card-inner {
+    contain: paint;
+}
+
+/* 6. Scroll progress — GPU-шар (width для плавної зміни) */
+.scroll-progress {
+    transform: translateZ(0);
+}
+
+/* 7. Preloader — апаратне прискорення (тимчасові елементи) */
+.preloader__glow,
+.preloader__sparkle,
+.preloader__nail,
+.preloader__icon {
+    transform: translateZ(0);
+}
+
+/* 8. Cursor glow — GPU для плавності (створюється в JS) */
+.cursor-glow,
+.cursor-dot {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* 9. Reduced motion — вимкнути will-change для доступності */
+@media (prefers-reduced-motion: reduce) {
+    .hero__glow-orb,
+    .hero__decor,
+    .hero__leaf,
+    .particle,
+    .hero__scroll-indicator,
+    .cursor-glow,
+    .cursor-dot {
+        will-change: auto !important;
+    }
+}

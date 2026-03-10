@@ -1,0 +1,15 @@
+/* ===== ЗАХИСТ КОЛЬОРІВ — тільки методи, що реально діють ===== */
+/* Джерело: MDN, Chrome Auto Dark Theme docs */
+
+/* 1. color-scheme: only light — вимикає інверсію (Chrome Auto Dark Theme тощо) */
+:root,
+html {
+    color-scheme: only light !important;
+}
+
+/* 2. forced-color-adjust — зберігає наші кольори в режимі високої контрастності Windows */
+html,
+body {
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+}
